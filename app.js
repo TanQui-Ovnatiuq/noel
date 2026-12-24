@@ -399,15 +399,3 @@ function animate(timestamp) {
 }
 
 requestAnimationFrame(animate);
-const giftScreen = document.getElementById("giftScreen");
-const openGift = document.getElementById("openGift");
-
-openGift.addEventListener("click", () => {
-    playMusic();
-
-    giftScreen.classList.add("hide");
-
-    setTimeout(() => {
-        giftScreen.remove();
-    }, 1000);
-}, { once: true });

@@ -265,3 +265,10 @@ dialog::backdrop {
     opacity: 0;
     pointer-events: none;
 }
+#openGift {
+    touch-action: manipulation;
+    pointer-events: auto;
+    position: relative;
+    z-index: 10000;
+    -webkit-tap-highlight-color: transparent;
+}
