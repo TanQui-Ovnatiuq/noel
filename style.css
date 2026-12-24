@@ -1,0 +1,196 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: radial-gradient(
+        ellipse at center,
+        #14352a 0%,
+        #051a16 45%,
+        #010708 100%
+    );
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+#christmas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.header {
+    position: absolute;
+    top: 5%;
+    width: 100%;
+    padding: 0 15px;
+    text-align: center;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.header h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 7vw, 75px);
+    color: #ffdfa0;
+    text-shadow: 0 0 30px #ffba45;
+    animation: glow 3s infinite alternate;
+}
+
+.header p {
+    margin-top: 12px;
+    font-size: 17px;
+    color: #ffedcd;
+}
+
+.photos {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.photo {
+    position: absolute;
+    width: clamp(60px, 12vw, 120px);
+    padding: 5px 5px 18px;
+    background: #fff8e7;
+    border-radius: 3px;
+    box-shadow: 0 0 25px #ffe6a55c;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.bottom {
+    position: absolute;
+    bottom: 6%;
+    width: 100%;
+    text-align: center;
+    z-index: 20;
+}
+
+.letter-btn {
+    padding: 16px 32px;
+    border: 1px solid #fff2c6;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #fff0ba, #cf9d46);
+    color: #33230b;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    animation: pulse 2s infinite;
+}
+
+.music-btn {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid #ffdfa0;
+    background: #071a14cc;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 30;
+}
+
+dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(90%, 500px);
+    max-height: 85vh;
+    overflow: auto;
+    padding: 35px 24px;
+    border: 1px solid #d8b36f;
+    border-radius: 18px;
+    background: #fff5df;
+    color: #563d2c;
+    text-align: center;
+    box-shadow: 0 0 60px #ffce7244;
+}
+
+dialog[open] {
+    animation: openLetter 0.7s ease;
+}
+
+dialog::backdrop {
+    background: #000b;
+    backdrop-filter: blur(6px);
+}
+
+#message {
+    margin-top: 25px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    text-align: left;
+}
+
+#signature {
+    margin-top: 25px;
+    font-style: italic;
+    text-align: right;
+}
+
+.close-btn {
+    position: absolute;
+    top: 8px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    cursor: pointer;
+    color: #563d2c;
+}
+
+#largePhoto {
+    width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 12px #ffb84d;
+    }
+    to {
+        text-shadow: 0 0 40px #ffe7aa;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 15px #ffcf7055;
+    }
+    50% {
+        box-shadow: 0 0 35px #ffcf70aa;
+    }
+}
+
+@keyframes openLetter {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}

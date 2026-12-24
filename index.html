@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="christmas"></canvas>
+
+    <div class="header">
+        <h1 id="title">Merry Christmas</h1>
+        <p id="subtitle">Giáng sinh này có em ❤️</p>
+    </div>
+
+    <div id="photos" class="photos"></div>
+
+    <button id="musicBtn" class="music-btn">
+        🎵
+    </button>
+
+    <div class="bottom">
+        <button id="openLetter" class="letter-btn">
+            💌 Mở lời nhắn
+        </button>
+    </div>
+
+    <dialog id="letterDialog">
+        <button id="closeLetter" class="close-btn">×</button>
+        <h2>Gửi người anh yêu ❤️</h2>
+        <p id="message"></p>
+        <p id="signature"></p>
+    </dialog>
+
+    <dialog id="photoDialog">
+        <button id="closePhoto" class="close-btn">×</button>
+        <img id="largePhoto" alt="Ảnh kỷ niệm">
+    </dialog>
+
+    <audio id="music" loop></audio>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
