@@ -194,3 +194,74 @@ dialog::backdrop {
         transform: translateY(0) scale(1);
     }
 }
+
+#giftScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(
+        circle,
+        #184d36,
+        #030b08 75%
+    );
+    transition: opacity 1s ease;
+}
+
+.gift-content {
+    text-align: center;
+    padding: 25px;
+}
+
+.gift-box {
+    font-size: 110px;
+    animation: floatGift 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px #ffd700);
+}
+
+.gift-content h1 {
+    color: #ffe4a3;
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 6vw, 50px);
+    margin: 20px 0;
+}
+
+.gift-content p {
+    color: #ffffff;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+#openGift {
+    border: none;
+    padding: 16px 35px;
+    border-radius: 50px;
+    background: linear-gradient(
+        135deg,
+        #ffe9af,
+        #e1ad36
+    );
+    font-size: 17px;
+    font-weight: bold;
+    color: #302000;
+    box-shadow: 0 0 30px #ffd70080;
+    cursor: pointer;
+    animation: pulse 2s infinite;
+}
+
+@keyframes floatGift {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-25px) rotate(5deg);
+    }
+}
+
+#giftScreen.hide {
+    opacity: 0;
+    pointer-events: none;
+}
